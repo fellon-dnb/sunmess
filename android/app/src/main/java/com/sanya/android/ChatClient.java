@@ -72,17 +72,19 @@ public class ChatClient {
                     synchronized (out) {
                         out.writeObject(msg);
                         out.flush();
-                        System.out.println("Sent: " + msg);
                     }
+                    System.out.println(">>> Отправлено на сервер: " + msg.getText());
                 } else {
-                    if (onError != null) onError.accept("Send failed: socket not ready");
+                    System.out.println(">>> Ошибка: сокет не подключён");
+                    if (onError != null) onError.accept("Socket not connected");
                 }
             } catch (Exception e) {
+                System.out.println(">>> Ошибка отправки: " + e.getMessage());
                 if (onError != null) onError.accept("Send failed: " + e.getMessage());
-                e.printStackTrace();
             }
         }).start();
     }
+
 
 
 
